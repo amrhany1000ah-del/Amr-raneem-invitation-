@@ -1,51 +1,155 @@
-# Sample workflow for building and deploying a Jekyll site to GitHub Pages
-name: Deploy Jekyll with GitHub Pages dependencies preinstalled
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دعوة كتب كتاب عمرو ورنيم</title>
+  <style>
+    :root {
+      --bg: #0f1715;
+      --card: #17221f;
+      --gold: #d4af37;
+      --gold-soft: #f2dfb0;
+      --text: #f7f5ef;
+      --muted: #b7c2bd;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: radial-gradient(circle at top, #1f312c 0%, var(--bg) 70%);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .card {
+      width: 100%;
+      max-width: 460px;
+      background: var(--card);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 24px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .tag {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.14);
+      color: var(--gold-soft);
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: 30px;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 24px;
+      line-height: 1.7;
+    }
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      border-radius: 14px;
+      padding: 12px 6px;
+    }
+    .num { font-size: 22px; font-weight: 700; color: var(--gold-soft); }
+    .lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .details {
+      text-align: right;
+      background: rgba(0, 0, 0, 0.22);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 24px;
+      display: grid;
+      gap: 12px;
+      font-size: 15px;
+    }
+    .row strong { color: var(--gold-soft); display: block; font-size: 13px; margin-bottom: 2px; }
+    .actions { display: grid; gap: 12px; }
+    .btn {
+      display: block;
+      text-decoration: none;
+      padding: 14px 18px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-gold { background: var(--gold); color: #121715; }
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="tag">بسم الله الرحمن الرحيم</div>
+    <h1>عمرو &amp; رنيم</h1>
+    <p class="subtitle">تتشرف الأسرتان بدعوتكم لحضور ومشاركة فرحة كتب الكتاب</p>
 
-on:
-  # Runs on pushes targeting the default branch
-  push:
-    branches: ["main"]
+    <div class="countdown" aria-label="العد التنازلي">
+      <div class="box"><div class="num" id="d">--</div><div class="lbl">يوم</div></div>
+      <div class="box"><div class="num" id="h">--</div><div class="lbl">ساعة</div></div>
+      <div class="box"><div class="num" id="m">--</div><div class="lbl">دقيقة</div></div>
+      <div class="box"><div class="num" id="s">--</div><div class="lbl">ثانية</div></div>
+    </div>
 
-  # Allows you to run this workflow manually from the Actions tab
-  workflow_dispatch:
+    <section class="details">
+      <div class="row"><strong>التاريخ</strong>١٥ يناير ٢٠٢٧ الموافق ٧ شعبان ١٤٤٨</div>
+      <div class="row"><strong>الموعد</strong>بعد العصر</div>
+      <div class="row"><strong>المكان</strong>جامع عمرو بن العاص — على الكورنيش</div>
+    </section>
 
-# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
-permissions:
-  contents: read
-  pages: write
-  id-token: write
+    <div class="actions">
+      <a class="btn btn-gold" href="https://maps.app.goo.gl/m9Ev2HhHH8Pxuvtp9" target="_blank" rel="noopener">فتح الموقع على خرائط جوجل (GPS)</a>
+      <button class="btn btn-outline" type="button" onclick="shareInvite()">مشاركة الدعوة عبر واتساب</button>
+    </div>
+  </main>
 
-# Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
-# However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
-concurrency:
-  group: "pages"
-  cancel-in-progress: false
+  <script>
+    const target = new Date("2027-01-15T15:30:00+02:00").getTime();
+    function tick() {
+      const diff = Math.max(0, target - Date.now());
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      document.getElementById("d").textContent = d;
+      document.getElementById("h").textContent = h;
+      document.getElementById("m").textContent = m;
+      document.getElementById("s").textContent = s;
+    }
+    tick();
+    setInterval(tick, 1000);
 
-jobs:
-  # Build job
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
-      - name: Build with Jekyll
-        uses: actions/jekyll-build-pages@v1
-        with:
-          source: ./
-          destination: ./_site
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
-
-  # Deployment job
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    needs: build
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v5
+    function shareInvite() {
+      const lines = [
+        "دعوة كتب كتاب عمرو ورنيم",
+        "التاريخ: ١٥ يناير ٢٠٢٧ (٧ شعبان ١٤٤٨)",
+        "الموعد: بعد العصر",
+        "المكان: جامع عمرو بن العاص على الكورنيش",
+        "اللوكيشن: https://maps.app.goo.gl/m9Ev2HhHH8Pxuvtp9",
+        "الرابط: " + location.href
+      ];
+      window.open("https://wa.me/?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener");
+    }
+  </script>
+</body>
+</html>
