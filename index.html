@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>دعوة كتب كتاب | عمرو ورنيم</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #162036;
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.18);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --border: rgba(212, 175, 55, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      padding: 24px;
+      display: grid;
+      place-items: center;
+      overflow-x: hidden;
+      background: radial-gradient(circle at top, #1e293b 0%, var(--bg) 70%);
+      color: var(--text);
+      font-family: "Cairo", sans-serif;
+    }
+
+    .cover {
+      position: fixed;
+      z-index: 2;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: linear-gradient(160deg, #0b1220 0%, #17253d 100%);
+      transition: opacity 700ms ease, visibility 700ms ease;
+    }
+
+    .cover.is-hidden {
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .cover-content {
+      width: min(100%, 520px);
+      padding: 48px 28px;
+      text-align: center;
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      background: rgba(22, 32, 54, 0.72);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.3);
+    }
+
+    .cover-ornament,
+    .ornament {
+      color: var(--gold);
+      font-family: "Amiri", serif;
+    }
+
+    .cover-ornament { margin-bottom: 14px; font-size: 2rem; }
+
+    .cover h1 {
+      margin-bottom: 10px;
+      color: var(--gold);
+      font-family: "Amiri", serif;
+      font-size: clamp(2.5rem, 9vw, 4rem);
+    }
+
+    .cover p { margin-bottom: 28px; color: var(--muted); }
+
+    button {
+      padding: 12px 30px;
+      border: 1px solid var(--gold);
+      border-radius: 999px;
+      background: var(--gold);
+      color: #111827;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 180ms ease, background 180ms ease;
+    }
+
+    button:hover { transform: translateY(-2px); background: #e5c65e; }
+
+    button:focus-visible {
+      outline: 3px solid var(--text);
+      outline-offset: 4px;
+    }
+
+    main { width: min(100%, 620px); }
+
+    .invitation {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(30px, 7vw, 58px) clamp(22px, 7vw, 54px);
+      text-align: center;
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      background:
+        radial-gradient(circle at 50% 0, var(--gold-soft), transparent 36%),
+        var(--card);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.28);
+      animation: appear 900ms ease both;
+    }
+
+    .invitation::before,
+    .invitation::after {
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      content: "";
+      pointer-events: none;
+    }
+
+    .invitation::before { top: -78px; right: -78px; }
+    .invitation::after { bottom: -78px; left: -78px; }
+
+    .bismillah {
+      margin-bottom: 20px;
+      color: var(--gold);
+      font-family: "Amiri", serif;
+      font-size: clamp(1.5rem, 5vw, 2rem);
+    }
+
+    .intro { color: var(--muted); line-height: 1.9; }
+
+    .names {
+      margin: 24px 0;
+      color: var(--gold);
+      font-family: "Amiri", serif;
+      font-size: clamp(2.7rem, 10vw, 4.4rem);
+      line-height: 1.25;
+    }
+
+    .names span {
+      display: block;
+      margin: 4px 0;
+      color: var(--muted);
+      font-size: 1.8rem;
+    }
+
+    .ornament { margin: 18px 0; font-size: 1.8rem; letter-spacing: 0.4rem; }
+
+    .message {
+      max-width: 440px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      line-height: 2;
+    }
+
+    .details { display: grid; gap: 12px; max-width: 420px; margin: 0 auto; }
+
+    .detail {
+      padding: 14px 18px;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.45);
+    }
+
+    .detail-label {
+      display: block;
+      margin-bottom: 3px;
+      color: var(--gold);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .detail-value { color: var(--text); }
+
+    .closing {
+      margin-top: 28px;
+      color: var(--muted);
+      font-family: "Amiri", serif;
+      font-size: 1.4rem;
+    }
+
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="cover" id="cover" aria-labelledby="cover-title">
+    <div class="cover-content">
+      <div class="cover-ornament" aria-hidden="true">✦ ❋ ✦</div>
+      <h1 id="cover-title">دعوة حب</h1>
+      <p>يسعدنا أن نشارككم فرحتنا</p>
+      <button id="open-invitation" type="button">افتح الدعوة</button>
+    </div>
+  </section>
+
+  <main>
+    <article class="invitation" aria-labelledby="couple-names">
+      <p class="bismillah">بسم الله الرحمن الرحيم</p>
+      <p class="intro">بكل الحب والفرح، نتشرف بدعوتكم لمشاركتنا</p>
+      <h1 class="names" id="couple-names" tabindex="-1">
+        عمرو
+        <span aria-hidden="true">♥</span>
+        رنيم
+      </h1>
+      <p class="message">
+        فرحتنا لا تكتمل إلا بوجودكم معنا في يوم كتب كتابنا،
+        فكونوا شركاءنا في هذه اللحظة الجميلة.
+      </p>
+      <div class="ornament" aria-hidden="true">❋ ✦ ❋</div>
+      <section class="details" aria-label="تفاصيل المناسبة">
+        <div class="detail">
+          <span class="detail-label">التاريخ</span>
+          <span class="detail-value">يُضاف لاحقًا</span>
+        </div>
+        <div class="detail">
+          <span class="detail-label">الوقت</span>
+          <span class="detail-value">يُضاف لاحقًا</span>
+        </div>
+        <div class="detail">
+          <span class="detail-label">المكان</span>
+          <span class="detail-value">يُضاف لاحقًا</span>
+        </div>
+      </section>
+      <p class="closing">بانتظاركم بكل الحب</p>
+    </article>
+  </main>
+
+  <script>
+    const cover = document.getElementById("cover");
+    const openButton = document.getElementById("open-invitation");
+
+    openButton.addEventListener("click", () => {
+      cover.classList.add("is-hidden");
+      document.getElementById("couple-names").focus({ preventScroll: true });
+    });
+  </script>
+</body>
+</html>
